@@ -1,0 +1,25 @@
+solutions = pd.read_csv('/nfs/turbo/umms-tsztain/solution_with_groups.csv')
+
+mlp_seh = pd.read_csv('../../best_models_may4/mlp_4may2024_allTargets.csv')
+mlp_seh = mlp_seh[mlp_seh['split_group']=='kin0']
+mlp_seh = mlp_seh[mlp_seh['protein_name']=='sEH']
+mlp_seh = mlp_seh.merge(solutions, on='id')
+mlp_seh = mlp_seh[['binds', 'pred']].dropna()
+
+boltz_seh = pd.read_csv('seh_affinity_predictions_boltz2.csv')
+boltz_seh = boltz_seh.rename(columns={'binary_affinity': 'pred'})
+boltz_seh = boltz_seh.merge(solutions, on='id')
+boltz_seh = boltz_seh[['binds', 'pred']].dropna()
+
+rosetta_seh = pd.read_csv('seh_rosetta_probability_corrected_formatted.csv')
+rosetta_seh = rosetta_seh.rename(columns={'binds': 'pred'})
+rosetta_seh = rosetta_seh.merge(solutions, on='id')
+rosetta_seh = rosetta_seh[['binds', 'pred']].dropna()
+
+schrodinger_seh = pd.read_csv('seh_schrodinger_kin0_probability.csv')
+schrodinger_seh = schrodinger_seh.rename(columns={'binds': 'pred'})
+schrodinger_seh = schrodinger_seh.merge(solutions, on='id')
+schrodinger_seh = schrodinger_seh[['binds', 'pred']].dropna()
+
+seh_predictions = [mlp_seh, boltz_seh, rosetta_seh, schrodinger_seh]
+colors = ['lightgray', 'lightpink', 'magenta', 'lightskyblue']
